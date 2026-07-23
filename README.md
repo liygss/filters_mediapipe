@@ -1,112 +1,82 @@
-# Filters
+Filters
 
-Es un proyecto de realidad aumentada que genera un portal interactivo en el video de la cámara utilizando el seguimiento de manos en tiempo real. A través de un gesto natural, el usuario puede alternar entre 13 filtros visuales distintos que se renderizan en vivo dentro del portal, con transiciones suaves y una interfaz moderna.
+Proyek ini merupakan aplikasi Augmented Reality (AR) yang menghasilkan sebuah portal interaktif pada tampilan kamera menggunakan pelacakan tangan (hand tracking) secara real-time. Melalui gerakan tangan yang alami, pengguna dapat berpindah di antara 13 filter visual yang dirender secara langsung di dalam portal, dilengkapi dengan transisi halus dan antarmuka (UI) modern.
 
----
-
-## Características
-
-- Seguimiento de manos en tiempo real mediante MediaPipe Hands.
-- Portal en perspectiva construido dinámicamente a partir de las puntas de índice y pulgar de ambas manos.
-- **Glow effect** animado con pulsación en los bordes del portal.
-- **Transiciones suaves** (crossfade) al cambiar de filtro.
-- 13 filtros visuales aplicados exclusivamente dentro del área del portal.
-- **HUD overlay** con nombre del filtro, contador y feedback visual al cambiar.
-- Sistema de histéresis para evitar cambios accidentales por temblores o imprecisión del tracking.
-
-## Filtros incluidos
-
-| Filtro | Descripción |
-|--------|-------------|
-| `filtro_grid` | Superposición de cuadrícula sobre la imagen original |
-| `filtro_1` | Duotono segmentado por umbrales de luminosidad |
-| `filtro_2` | Trama de puntos (halftone) en blanco y negro |
-| `filtro_3` | Aberración cromática con separación de canales RGB |
-| `filtro_5` | Simulación de cámara térmica mediante colormap |
-| `filtro_6` | Estilo vintage sepia con viñeteado y grano |
-| `filtro_blanco` | Efecto de vidrio esmerilado sobre la imagen |
-| `filtro_rosa` | Halftone en duotono rosa-magenta |
-| `filtro_neon` | Detección de bordes Canny con colormap hot y glow |
-| `filtro_glitch` | Glitch digital con desplazamiento de slices y aberración |
-| `filtro_matrix` | Lluvia de caracteres Matrix en verde sobre la silueta |
-| `filtro_pixel` | Pixelación / mosaico con interpálación nearest-neighbor |
-| `filtro_oil` | Efecto de pintura al óleo con filtro bilateral |
-
-## Controles
-
-| Tecla | Acción |
-|-------|--------|
-| **Gesto de manos** | Acercar índice y pulgar de ambas manos para cambiar de filtro |
-| `q` | Salir de la aplicación |
-
-## Instalación
-
-Clonar el repositorio:
-
-```bash
-git clone https://github.com/mishu006/Filters.git
+Fitur Utama
+Pelacakan tangan secara real-time menggunakan MediaPipe Hands.
+Portal perspektif yang dibangun secara dinamis berdasarkan posisi ujung jari telunjuk dan ibu jari dari kedua tangan.
+Efek Glow dengan animasi denyut pada tepi portal.
+Transisi halus (crossfade) saat berpindah antar filter.
+13 filter visual yang diterapkan hanya pada area di dalam portal.
+HUD Overlay yang menampilkan nama filter, nomor filter, serta umpan balik visual ketika filter berubah.
+Sistem histeresis untuk mencegah pergantian filter secara tidak sengaja akibat getaran tangan atau ketidakakuratan pelacakan.
+Daftar Filter
+Filter	Deskripsi
+filtro_grid	Menampilkan grid (garis kisi) di atas gambar asli
+filtro_1	Efek duotone berdasarkan tingkat kecerahan gambar
+filtro_2	Efek halftone (titik-titik hitam putih)
+filtro_3	Efek aberasi kromatik dengan pemisahan kanal RGB
+filtro_5	Simulasi kamera termal menggunakan colormap
+filtro_6	Efek vintage dengan warna sepia, vignette, dan grain
+filtro_blanco	Efek kaca buram (frosted glass)
+filtro_rosa	Efek halftone dengan warna merah muda dan magenta
+filtro_neon	Deteksi tepi menggunakan Canny dengan efek neon dan glow
+filtro_glitch	Efek glitch digital dengan pergeseran gambar dan aberasi warna
+filtro_matrix	Efek hujan karakter Matrix berwarna hijau
+filtro_pixel	Efek pixelasi (mosaik) menggunakan interpolasi nearest-neighbor
+filtro_oil	Efek lukisan cat minyak menggunakan bilateral filter
+Kontrol
+Tombol / Gestur	Fungsi
+Gestur tangan	Mendekatkan jari telunjuk dan ibu jari pada kedua tangan untuk berpindah ke filter berikutnya
+q	Keluar dari aplikasi
+Instalasi
+1. Clone repositori
+git clone github.com/liygss/filters_mediapipe
 cd Filters
-```
-
-Crear un entorno virtual:
-
-```bash
+2. Membuat virtual environment
 python -m venv venv
-```
+3. Mengaktifkan virtual environment
 
-Activarlo:
+Windows
 
-```bash
-venv\Scripts\activate      # Windows
-source venv/bin/activate   # macOS / Linux
-```
+venv\Scripts\activate
 
-Instalar las dependencias:
+macOS / Linux
 
-```bash
+source venv/bin/activate
+4. Menginstal dependensi
 pip install -r requirements.txt
-```
-
-## Uso
-
-```bash
+Cara Menjalankan
 python main.py
-```
 
-Con la cámara activa, levanta ambas manos con el índice y el pulgar extendidos: el portal se genera automáticamente entre ellas. Acércalas para "cerrarlas" y avanzar al siguiente filtro de la lista. Presiona **`q`** con la ventana activa para finalizar la ejecución.
+Setelah kamera aktif, angkat kedua tangan dengan jari telunjuk dan ibu jari terbuka. Portal akan muncul secara otomatis di antara kedua tangan. Dekatkan kedua jari tersebut untuk berpindah ke filter berikutnya. Tekan q pada jendela aplikasi untuk menghentikan program.
 
-## Estructura del proyecto
-
-```
+Struktur Proyek
 Filters/
-├── main.py            Punto de entrada: bucle de captura, transiciones y ciclo de filtros
-├── hand_tracking.py   Detección de dedos extendidos a partir de los landmarks
-├── geometry.py        Geometría del portal, glow effect y detección del gesto de cierre
-├── filters.py         Definición de los trece filtros disponibles
-├── transitions.py     Sistema de transiciones suaves (crossfade con easing)
-├── ui.py              HUD overlay: nombre de filtro, contador, flash de feedback
+├── main.py            Titik masuk aplikasi: menangani kamera, transisi, dan pergantian filter
+├── hand_tracking.py   Deteksi posisi jari berdasarkan landmark MediaPipe
+├── geometry.py        Perhitungan geometri portal, efek glow, dan deteksi gestur
+├── filters.py         Implementasi ketiga belas filter visual
+├── transitions.py     Sistem transisi halus (crossfade dengan easing)
+├── ui.py              HUD Overlay: nama filter, nomor filter, dan animasi umpan balik
 ├── requirements.txt
 └── README.md
-```
+Menambahkan Filter Baru
 
-## Extender el proyecto
+Untuk menambahkan filter baru, cukup buat sebuah fungsi di dalam file filters.py yang menerima sebuah Region of Interest (ROI) dalam format BGR (numpy.ndarray) dan mengembalikan ROI dengan ukuran yang sama.
 
-Para agregar un nuevo filtro, basta con definir una función en `filters.py` que reciba un recorte en formato BGR (`numpy.ndarray`) y devuelva un recorte del mismo tamaño:
+Contoh:
 
-```python
 def filtro_nuevo(roi: np.ndarray) -> np.ndarray:
     return roi
-```
 
-Después, incorpórala a la lista `FILTROS` y agrega su nombre a `FILTER_NAMES` al final del archivo. El ciclo de filtros se ajusta automáticamente.
+Setelah itu, tambahkan fungsi tersebut ke dalam daftar FILTROS dan masukkan nama filternya ke dalam FILTER_NAMES di bagian akhir file. Sistem akan secara otomatis memasukkan filter tersebut ke dalam siklus pergantian filter.
 
-## Stack técnico
+Teknologi yang Digunakan
+Python 3.10
+OpenCV
+MediaPipe
+NumPy
+Lisensi
 
-- Python 3.10
-- OpenCV
-- MediaPipe
-- NumPy
-
-## Licencia
-
-Este proyecto se distribuye bajo licencia MIT.
+Proyek ini perekmabangan dari github Mishu006
